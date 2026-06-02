@@ -28,7 +28,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setListeners() {
         val clickableViews: List<View> = listOf(binding.boxOne, binding.boxTwo, binding.boxThree,
-            binding.boxFour, binding.boxFive, binding.main)
+            binding.boxFour, binding.boxFive, binding.main, binding.greenButton, binding.yellowButton, binding.redButton)
         for (item in clickableViews) {
             item.setOnClickListener { makeColored(it) }
         }
@@ -45,6 +45,12 @@ class MainActivity : AppCompatActivity() {
             R.id.box_three -> view.setBackgroundResource(android.R.color.holo_green_light)
             R.id.box_four -> view.setBackgroundResource(android.R.color.holo_green_dark)
             R.id.box_five -> view.setBackgroundResource(android.R.color.holo_purple)
+
+            // Boxes using custom colors for background
+            R.id.red_button -> binding.boxThree.setBackgroundResource(R.color.my_red)
+            R.id.yellow_button -> binding.boxFour.setBackgroundResource(R.color.my_yellow)
+            R.id.green_button -> binding.boxFive.setBackgroundResource(R.color.my_green)
+
 
             else -> view.setBackgroundColor(Color.LTGRAY)
         }
